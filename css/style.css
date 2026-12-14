@@ -1,0 +1,970 @@
+
+/* =========================
+   GymFlow 全域設定
+========================= */
+
+:root {
+    --background: #101318;
+    --sidebar: #15191f;
+    --card: #20252d;
+    --primary: #ffb020;
+    --primary-dark: #ff8c00;
+    --primary-light: #ffd166;
+    --text: #f5f5f5;
+    --muted: #9299a6;
+    --border: #303640;
+    --danger: #f87171;
+    --success: #4ade80;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================
+   側邊導航欄
+========================= */
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.logo-subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    padding: 13px 16px;
+    color: var(--muted);
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    color: white;
+    background: var(--card);
+}
+
+.nav-link.active {
+    background: rgba(255, 176, 32, 0.12);
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================
+   主要內容
+========================= */
+
+.main-content {
+    margin-left: 245px;
+    padding: 32px;
+    max-width: 1800px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.topbar p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.online-status {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+/* =========================
+   歡迎橫幅
+========================= */
+
+.welcome-banner {
+    padding: 40px;
+    border-radius: 18px;
+    background: linear-gradient(
+        110deg,
+        #49321a,
+        #29251f 65%,
+        #20252d
+    );
+    border: 1px solid #66471f;
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.welcome-banner h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    margin-bottom: 10px;
+}
+
+.welcome-banner > p:not(.eyebrow) {
+    color: #b8c0bb;
+}
+
+.primary-button {
+    display: inline-block;
+    background: var(--primary);
+    color: #101318;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 24px;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   統計卡片
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 38px;
+    color: var(--primary);
+    margin: 8px 0;
+}
+
+.stat-card small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================
+   功能面板
+========================= */
+
+.panel {
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 24px;
+    scroll-margin-top: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.section-header span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================
+   器材清單
+========================= */
+
+.equipment-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.equipment-item {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.equipment-item h3 {
+    font-size: 16px;
+}
+
+.equipment-item p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.status.available {
+    color: var(--success);
+    background: rgba(74, 222, 128, 0.12);
+}
+
+.status.busy {
+    color: var(--danger);
+    background: rgba(248, 113, 113, 0.12);
+}
+
+.placeholder p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 20px;
+}
+
+/* =========================
+   響應式設計 RWD
+========================= */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .logo-subtitle {
+        margin-bottom: 20px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .topbar h2 {
+        font-size: 16px;
+    }
+
+    .topbar p {
+        font-size: 10px;
+    }
+
+    .welcome-banner {
+        padding: 24px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 30px;
+    }
+
+    .equipment-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   GymFlow 第二階段：器材管理介面
+======================================== */
+
+/* 六張統計卡片 */
+
+.stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-available h2 {
+    color: #4ade80;
+}
+
+.stat-busy h2 {
+    color: #f87171;
+}
+
+.stat-maintenance h2 {
+    color: #9299a6;
+}
+
+/* 功能說明 */
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.demo-label {
+    color: var(--primary) !important;
+}
+
+/* 搜尋及篩選工具列 */
+
+.equipment-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.equipment-toolbar input,
+.equipment-toolbar select {
+    width: 100%;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color-scheme: dark;
+    outline: none;
+}
+
+.equipment-toolbar input:focus,
+.equipment-toolbar select:focus {
+    border-color: var(--primary);
+}
+
+.equipment-toolbar input::placeholder {
+    color: var(--muted);
+}
+
+.result-count {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* 器材卡片 */
+
+.equipment-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.equipment-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: 0.2s;
+}
+
+.equipment-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.equipment-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.equipment-code {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.equipment-card-body h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.equipment-card-body p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.equipment-card-footer {
+    margin-top: 22px;
+}
+
+/* 預約按鈕 */
+
+.reserve-button {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background: rgba(255, 176, 32, 0.08);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reserve-button:hover:not(:disabled) {
+    background: var(--primary);
+    color: #101318;
+}
+
+.reserve-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: var(--muted);
+    color: var(--muted);
+    background: transparent;
+}
+
+/* 四種器材狀態 */
+
+.status.available {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+}
+
+.status.busy {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.12);
+}
+
+.status.checking_in {
+    color: #ffb020;
+    background: rgba(255, 176, 32, 0.12);
+}
+
+.status.maintenance {
+    color: #9299a6;
+    background: rgba(146, 153, 166, 0.12);
+}
+
+/* 無搜尋結果 */
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 20px;
+}
+
+/* 開發中標示 */
+
+.development-label {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(255, 176, 32, 0.08);
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* ========================================
+   響應式設計
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .equipment-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .equipment-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equipment-toolbar input {
+        grid-column: 1 / -1;
+    }
+
+    .equipment-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equipment-card {
+        padding: 14px;
+    }
+
+    .equipment-card-body h3 {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .equipment-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ========================================
+   GymFlow 智慧動態預約排程系統
+======================================== */
+
+/* 預約表單 */
+
+.reservation-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+.form-group select:focus {
+    outline: 1px solid var(--primary);
+    border-color: var(--primary);
+}
+
+.reservation-form .primary-button {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.primary-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    margin-top: 14px;
+    min-height: 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.reservation-history {
+    margin-top: 20px;
+}
+
+/* 器材摘要 */
+
+.queue-summary {
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.queue-summary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.queue-summary-header small {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.queue-summary-header h3 {
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.queue-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.queue-stats > div {
+    background: var(--card);
+    border-radius: 9px;
+    padding: 16px;
+}
+
+.queue-stats small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.queue-stats strong {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+/* 訓練使用計時 */
+
+.workout-panel {
+    background: var(--background);
+    border: 1px solid var(--border);
+    margin-top: 20px;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.workout-panel p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.workout-timer {
+    color: var(--primary);
+    font-size: 42px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin: 8px 0;
+}
+
+/* 三分鐘到場驗證 */
+
+.check-in-panel {
+    margin-top: 20px;
+    padding: 30px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 176, 32, 0.12),
+        var(--background)
+    );
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.check-in-panel h3 {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.check-in-panel > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.check-in-panel .eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.countdown {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    margin: 20px 0;
+}
+
+.countdown-track {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.countdown-progress {
+    width: 100%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s linear;
+}
+
+.full-width {
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.primary-button.full-width {
+    border: none;
+    font-size: 15px;
+}
+
+.demo-button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin-top: 12px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.demo-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* 我的等待順位 */
+
+.my-position {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255, 176, 32, 0.08);
+    border: 1px solid rgba(255, 176, 32, 0.25);
+}
+
+.my-position small {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.my-position strong {
+    color: var(--primary);
+    font-size: 26px;
+}
+
+/* FIFO 預約隊列 */
+
+.queue-title {
+    margin-top: 28px;
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.queue-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.queue-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255, 176, 32, 0.12);
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.queue-item small {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* 取消預約 */
+
+.cancel-button {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(248, 113, 113, 0.08);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.cancel-button:hover {
+    background: var(--danger);
+    color: var(--background);
+}
+
+/* 維修提示 */
+
+.notice-panel {
+    margin-top: 15px;
+    padding: 16px;
+    border-radius: 8px;
+    color: var(--muted);
+    background: var(--background);
+}
+
+/* 手機響應式設計 */
+
+@media (max-width: 768px) {
+
+    .reservation-form {
+        grid-template-columns: 1fr;
+    }
+
+    .queue-stats {
+        gap: 8px;
+    }
+
+    .queue-stats > div {
+        padding: 10px;
+    }
+
+    .queue-stats strong {
+        font-size: 14px;
+    }
+
+    .countdown {
+        font-size: 48px;
+    }
+
+    .check-in-panel {
+        padding: 20px;
+    }
+
+    .queue-summary {
+        padding: 16px;
+    }
+
+}

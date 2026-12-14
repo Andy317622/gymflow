@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GymFlow | 會員註冊</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="brand">
+                <div class="brand-icon">GF</div>
+                <h1>GYM<span>FLOW</span></h1>
+                <p>SMART GYM PLATFORM</p>
+            </div>
+
+            <div class="auth-heading">
+                <h2>建立會員帳號</h2>
+                <p>開始你的智慧健身旅程。</p>
+            </div>
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label for="name">會員名稱</label>
+
+                    <input type="text"
+                           id="name"
+                           maxlength="40"
+                           placeholder="請輸入會員名稱"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">電子郵件</label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="請輸入電子郵件"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">密碼</label>
+
+                    <input type="password"
+                           id="password"
+                           minlength="6"
+                           placeholder="至少 6 個字元"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">
+                        確認密碼
+                    </label>
+
+                    <input type="password"
+                           id="confirm-password"
+                           minlength="6"
+                           placeholder="再次輸入密碼"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <button type="submit"
+                        id="register-button"
+                        class="auth-button">
+                    建立 GymFlow 帳號
+                </button>
+
+                <p id="auth-message"
+                   class="auth-message"
+                   role="status"></p>
+
+            </form>
+
+            <div class="auth-divider"></div>
+
+            <p class="auth-link">
+                已經有帳號？
+                <a href="index.html">返回登入</a>
+            </p>
+
+            <p class="footer-text">
+                © 2026 GymFlow
+            </p>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

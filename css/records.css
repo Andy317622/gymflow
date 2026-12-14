@@ -1,0 +1,230 @@
+
+/* ========================================
+   GymFlow 個人訓練紀錄
+======================================== */
+
+.records-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.records-heading h2 {
+    margin: 0;
+}
+
+.records-heading small {
+    color: #ffb020;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.records-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 54px;
+    height: 54px;
+    background: #49321a;
+    color: #ffb020;
+    font-size: 32px;
+    border-radius: 14px;
+}
+
+/* 訓練統計 */
+
+.record-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.record-stat {
+    background: #15191f;
+    border: 1px solid #363c46;
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+}
+
+.record-stat strong {
+    display: block;
+    color: #ffb020;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.record-stat small {
+    font-size: 12px;
+}
+
+/* 訓練部位分布 */
+
+.record-chart {
+    background: #15191f;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 15px 0 24px;
+}
+
+.record-chart-row {
+    display: grid;
+    grid-template-columns: 65px 1fr 70px;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.record-chart-row small {
+    text-align: right;
+}
+
+.record-bar-track {
+    height: 10px;
+    background: #363c46;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.record-bar {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #f97316,
+        #ffb020
+    );
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* 歷史紀錄 */
+
+.record-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.record-list-heading h3 {
+    margin: 0;
+}
+
+.workout-card {
+    background: #15191f;
+    border: 1px solid #363c46;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.workout-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.workout-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.workout-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.workout-name h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.workout-duration {
+    color: #ffb020;
+    font-size: 18px;
+}
+
+.workout-card p {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.workout-card > span {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.records-empty {
+    background: #15191f;
+    color: #aab0bb;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+}
+
+/* 底部導航 */
+
+nav {
+    overflow-x: auto;
+    justify-content: safe center;
+}
+
+nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* 手機版 */
+
+@media (max-width: 520px) {
+
+    .record-stats {
+        gap: 6px;
+    }
+
+    .record-stat {
+        padding: 12px 4px;
+    }
+
+    .record-stat strong {
+        font-size: 22px;
+    }
+
+    .record-stat small {
+        font-size: 10px;
+    }
+
+    .record-chart-row {
+        grid-template-columns: 55px 1fr 58px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .record-chart {
+        padding: 10px;
+    }
+
+    .workout-name h3 {
+        font-size: 15px;
+    }
+
+    .workout-duration {
+        font-size: 14px;
+    }
+
+    .workout-card {
+        padding: 12px;
+    }
+
+    nav a {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+}

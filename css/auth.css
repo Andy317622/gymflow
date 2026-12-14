@@ -1,0 +1,225 @@
+
+/* GymFlow 登入與註冊介面 */
+
+:root {
+    --background: #101318;
+    --card: #20252d;
+    --primary: #ffb020;
+    --primary-light: #ffd166;
+    --text: #f5f5f5;
+    --muted: #9299a6;
+    --border: #303640;
+    --danger: #f87171;
+    --success: #4ade80;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+    background: radial-gradient(
+        ellipse at top,
+        #49321a,
+        #101318 65%
+    );
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 36px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* 品牌 Logo */
+
+.brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    background: var(--primary);
+    color: var(--background);
+    border-radius: 18px;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.brand h1 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.brand h1 span {
+    color: var(--primary);
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* 標題 */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.auth-heading h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.auth-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 輸入欄位 */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+}
+
+/* 主要按鈕 */
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: var(--background);
+    font-size: 15px;
+    font-weight: 800;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.auth-button:hover:not(:disabled) {
+    background: var(--primary-light);
+}
+
+.auth-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* 系統訊息 */
+
+.auth-message {
+    color: var(--danger);
+    font-size: 13px;
+    text-align: center;
+    min-height: 22px;
+    margin-top: 14px;
+}
+
+.text-button {
+    display: block;
+    margin: 0 auto;
+    background: transparent;
+    color: var(--primary);
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.auth-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+.auth-link {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.auth-link a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 28px;
+}
+
+/* 手機版響應式設計 */
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 16px;
+    }
+
+    .auth-card {
+        padding: 26px;
+    }
+
+}

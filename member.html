@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>GymFlow | 會員中心</title>
+
+    <link rel="stylesheet" href="css/portal.css">
+
+    <link rel="stylesheet" href="css/assistant.css">
+
+</head>
+
+<body data-role="member" hidden>
+
+    <header>
+
+        <div class="brand">
+            GYM<span>FLOW</span>
+        </div>
+
+        <div class="row">
+
+            <small id="current-user-name"></small>
+
+            <button onclick="logoutGymFlow()">
+                登出
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- 首頁 -->
+
+        <section class="hero" id="home">
+
+            <small>GYMFLOW · SMART FITNESS</small>
+
+            <h1>今天要練什麼？</h1>
+
+            <p>智慧器材管理與即時訓練排程</p>
+
+        </section>
+
+        <div id="message" role="status"></div>
+
+        <!-- 即時統計 -->
+
+        <div id="stats" class="stats"></div>
+
+        <!-- 智慧訓練助理 -->
+
+        <section class="panel" id="assistant">
+
+            <div class="assistant-heading">
+
+                <div class="assistant-logo">✦</div>
+
+                <div>
+
+                    <small>SMART TRAINING ASSISTANT</small>
+
+                    <h2>智慧訓練助理</h2>
+
+                </div>
+
+            </div>
+
+            <p class="muted">
+
+                根據訓練目標與即時器材狀態，
+                為你規劃合適的訓練流程。
+
+            </p>
+
+            <h3 class="assistant-label">
+                選擇訓練部位
+            </h3>
+
+            <div id="training-targets"
+                 class="training-targets">
+
+                <button class="target-button selected"
+                        data-target="胸部">
+
+                    <span>💪</span>
+                    胸部
+
+                </button>
+
+                <button class="target-button"
+                        data-target="背部">
+
+                    <span>💪</span>
+                    背部
+
+                </button>
+
+                <button class="target-button"
+                        data-target="腿部">
+
+                    <span>🦵</span>
+                    腿部
+
+                </button>
+
+                <button class="target-button"
+                        data-target="肩部">
+
+                    <span>💪</span>
+                    肩部
+
+                </button>
+
+                <button class="target-button"
+                        data-target="自由重量">
+
+                    <span>🏋️</span>
+                    自由重量
+
+                </button>
+
+                <button class="target-button"
+                        data-target="有氧">
+
+                    <span>🏃</span>
+                    有氧
+
+                </button>
+
+            </div>
+
+            <h3 class="assistant-label">
+                訓練經驗
+            </h3>
+
+            <select id="training-level">
+
+                <option value="beginner">
+                    初學者
+                </option>
+
+                <option value="advanced">
+                    進階者
+                </option>
+
+            </select>
+
+            <h3 class="assistant-label">
+                預計訓練時間
+            </h3>
+
+            <select id="training-duration">
+
+                <option value="15">15 分鐘</option>
+
+                <option value="30" selected>
+                    30 分鐘
+                </option>
+
+                <option value="45">45 分鐘</option>
+
+                <option value="60">60 分鐘</option>
+
+            </select>
+
+            <button id="generate-plan"
+                    class="primary assistant-generate">
+
+                ✦ 產生智慧訓練計畫
+
+            </button>
+
+            <div id="assistant-result"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <!-- 我的預約 -->
+
+        <section class="panel" id="mine">
+
+            <h2>我的預約與訓練</h2>
+
+            <div id="my-list">
+                正在讀取個人預約資料...
+            </div>
+
+        </section>
+
+        <!-- 健身房地圖 -->
+
+        <section class="panel" id="gym-map">
+
+            <div class="map-heading">
+
+                <div>
+
+                    <small>SMART GYM MAP</small>
+
+                    <h2>健身房即時地圖</h2>
+
+                </div>
+
+                <span class="map-floor">1F</span>
+
+            </div>
+
+            <p class="muted">
+                點選器材查看即時狀態及預約資訊。
+            </p>
+
+            <div class="map-legend">
+
+                <span class="available">● 空閒</span>
+
+                <span class="busy">● 使用中</span>
+
+                <span class="checking_in">● 等待到場</span>
+
+                <span class="maintenance">● 維修中</span>
+
+            </div>
+
+            <div id="gym-map-content">
+                正在載入健身房地圖...
+            </div>
+
+            <div id="map-equipment-detail"
+                 class="map-detail"
+                 hidden>
+            </div>
+
+        </section>
+
+        <!-- 模擬 QR Code 掃碼 -->
+
+        <section class="panel" id="scan">
+
+            <h2>模擬 QR Code 掃碼</h2>
+
+            <p class="muted">
+
+                選擇器材後模擬掃碼，
+                系統將驗證會員使用資格。
+
+            </p>
+
+            <div class="row">
+
+                <select id="scan-code"></select>
+
+                <button id="scan-button"
+                        class="primary">
+
+                    模擬掃碼
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- 器材查詢 -->
+
+        <section class="panel" id="equipment">
+
+            <h2>器材即時狀態</h2>
+
+            <div class="row">
+
+                <input id="search"
+                       placeholder="搜尋器材名稱或編號">
+
+                <select id="filter">
+
+                    <option value="all">所有狀態</option>
+
+                    <option value="available">空閒</option>
+
+                    <option value="busy">使用中</option>
+
+                    <option value="checking_in">等待到場</option>
+
+                    <option value="maintenance">維修中</option>
+
+                </select>
+
+            </div>
+
+            <div id="machines" class="grid">
+                正在讀取雲端器材資料...
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 底部導航 -->
+
+    <nav>
+
+        <a href="#home">首頁</a>
+
+        <a href="#assistant">助理</a>
+
+        <a href="#equipment">器材</a>
+
+        <a href="#gym-map">地圖</a>
+
+        <a href="#scan">掃碼</a>
+
+        <a href="#mine">預約</a>
+
+    </nav>
+
+    <!-- 系統模組 -->
+
+    <script type="module"
+            src="js/auth-guard.js"></script>
+
+    <script type="module"
+            src="js/cloud-portal.js"></script>
+
+    <script type="module"
+            src="js/training-assistant.js"></script>
+
+</body>
+
+</html>

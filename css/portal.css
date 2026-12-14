@@ -1,0 +1,572 @@
+
+/* ========================================
+   GymFlow 雲端智慧健身房
+======================================== */
+
+:root {
+    color-scheme: dark;
+    --bg: #101318;
+    --card: #20252d;
+    --primary: #ffb020;
+    --muted: #aab0bb;
+    --border: #363c46;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #f5f5f5;
+    font: 16px/1.6 "Segoe UI",
+          "Microsoft JhengHei", sans-serif;
+}
+
+/* 頂部導航 */
+
+header {
+    position: sticky;
+    top: 0;
+    background: #15191f;
+    padding: 14px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.brand span {
+    color: var(--primary);
+}
+
+/* 主要內容 */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 20px 100px;
+}
+
+.hero,
+.panel,
+.machine,
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #49321a,
+        #20252d
+    );
+}
+
+.hero small {
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0 0 10px;
+}
+
+small,
+.muted {
+    color: var(--muted);
+}
+
+/* 按鈕 */
+
+button,
+select,
+input {
+    font: inherit;
+    background: #15191f;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+button.primary {
+    background: var(--primary);
+    color: #101318;
+    font-weight: 800;
+    border: 0;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* 排版 */
+
+.row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--primary);
+    font-size: 28px;
+}
+
+/* 器材狀態 */
+
+.status {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.available {
+    color: #4ade80;
+}
+
+.busy {
+    color: #f87171;
+}
+
+.checking_in {
+    color: #ffb020;
+}
+
+.maintenance {
+    color: #aab0bb;
+}
+
+.timer {
+    font-size: 28px;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 底部導航 */
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #15191f;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 4px;
+    padding-bottom: calc(
+        10px + env(safe-area-inset-bottom)
+    );
+    z-index: 20;
+}
+
+nav a {
+    color: var(--primary);
+    text-decoration: none;
+    padding: 8px;
+    font-size: 14px;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+/* 系統訊息 */
+
+#message {
+    position: sticky;
+    top: 72px;
+    background: #30271c;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    z-index: 5;
+}
+
+#message:empty {
+    display: none;
+}
+
+/* QR Code */
+
+.qr {
+    background: white;
+    padding: 18px;
+    width: max-content;
+    max-width: 100%;
+    margin: 15px auto;
+}
+
+.qr canvas,
+.qr img {
+    max-width: 100%;
+}
+
+/* ========================================
+   健身房地圖
+======================================== */
+
+.map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.map-heading small {
+    color: var(--primary);
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.map-floor {
+    padding: 8px 14px;
+    border: 1px solid var(--primary);
+    background: #30271c;
+    color: var(--primary);
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+    margin: 18px 0;
+}
+
+#gym-map-content {
+    min-height: 60px;
+}
+
+.map-building {
+    background: #11151a;
+    border: 2px solid #525862;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.map-zone-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.map-zone {
+    background: #20252d;
+    border: 1px solid #414751;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.map-zone-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.map-zone-header h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.map-zone-header small {
+    font-size: 11px;
+}
+
+.zone-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #49321a;
+    color: var(--primary);
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+/* 地圖器材 */
+
+.map-machine-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.map-machine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    gap: 5px;
+    padding: 12px 5px;
+    background: #15191f;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.map-machine strong {
+    color: white;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.map-machine small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.map-icon {
+    font-size: 28px;
+}
+
+.map-machine-status {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.map-machine.available {
+    color: #4ade80;
+}
+
+.map-machine.busy {
+    color: #f87171;
+}
+
+.map-machine.checking_in {
+    color: #ffb020;
+}
+
+.map-machine.maintenance {
+    color: #9299a6;
+}
+
+.map-machine:hover {
+    background: #303640;
+    transform: translateY(-2px);
+}
+
+.map-machine.selected {
+    outline: 2px solid var(--primary);
+    background: #49321a;
+}
+
+/* 場館通道與公共設施 */
+
+.map-corridor {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px dashed #525862;
+    background: #292e36;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.map-facilities {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.map-facilities > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #20252d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 5px;
+    font-size: 13px;
+}
+
+.map-facilities span {
+    font-size: 22px;
+}
+
+.map-facilities .map-entrance {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* 選取器材資訊 */
+
+.map-detail {
+    margin-top: 20px;
+    padding: 20px;
+    background: #15191f;
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+}
+
+.map-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.map-detail-header h3 {
+    font-size: 22px;
+}
+
+/* 手機響應式設計 */
+
+@media (max-width: 520px) {
+
+    main {
+        padding: 12px 12px 90px;
+    }
+
+    header {
+        padding: 10px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        padding: 10px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel {
+        padding: 12px;
+    }
+
+    .map-building {
+        padding: 6px;
+    }
+
+    .map-zone-grid {
+        gap: 6px;
+    }
+
+    .map-zone {
+        padding: 7px;
+    }
+
+    .map-zone-header {
+        gap: 5px;
+    }
+
+    .map-zone-header h3 {
+        font-size: 12px;
+    }
+
+    .map-machine-grid {
+        gap: 5px;
+    }
+
+    .map-machine {
+        padding: 8px 3px;
+    }
+
+    .map-machine strong {
+        font-size: 10px;
+    }
+
+    .map-machine small {
+        font-size: 8px;
+    }
+
+    .map-machine-status {
+        font-size: 9px;
+    }
+
+    .map-icon {
+        font-size: 22px;
+    }
+
+    .zone-number {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+
+    .map-legend {
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .map-detail {
+        padding: 14px;
+    }
+
+    .map-detail-header h3 {
+        font-size: 18px;
+    }
+
+}

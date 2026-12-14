@@ -1,0 +1,429 @@
+
+/* ========================================
+   GymFlow 營運數據分析
+======================================== */
+
+.analytics-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.analytics-heading h2 {
+    margin: 0;
+}
+
+.analytics-heading small {
+    color: #ffb020;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.analytics-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: #49321a;
+    color: #ffb020;
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+#analytics-message {
+    color: #aab0bb;
+    font-size: 12px;
+    margin: 16px 0;
+}
+
+/* ========================================
+   KPI 營運指標
+======================================== */
+
+.analytics-kpi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.kpi-card {
+    background: #15191f;
+    border: 1px solid #363c46;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: #aab0bb;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.kpi-label span {
+    font-size: 18px;
+}
+
+.kpi-card > strong {
+    display: block;
+    font-size: 30px;
+    color: #ffb020;
+    line-height: 1.2;
+}
+
+.kpi-card strong small {
+    color: #aab0bb;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ========================================
+   圖表區塊
+======================================== */
+
+.analytics-panel {
+    background: #15191f;
+    border: 1px solid #363c46;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.analytics-panel h3 {
+    font-size: 18px;
+}
+
+.analytics-panel > p {
+    font-size: 13px;
+}
+
+/* ========================================
+   近七日訓練趨勢
+======================================== */
+
+.daily-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    padding: 25px 0 5px;
+}
+
+.daily-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.daily-column strong {
+    color: #ffb020;
+    font-size: 14px;
+}
+
+.daily-track {
+    position: relative;
+    width: 100%;
+    max-width: 42px;
+    height: 150px;
+    background: #242a33;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.daily-bar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(
+        0deg,
+        #f97316,
+        #ffb020
+    );
+    border-radius: 7px 7px 0 0;
+    transition: height 0.4s ease;
+}
+
+.daily-column small {
+    font-size: 11px;
+    color: #aab0bb;
+}
+
+/* ========================================
+   熱門器材排行
+======================================== */
+
+.ranking-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid #303640;
+}
+
+.ranking-row:last-child {
+    border-bottom: none;
+}
+
+.ranking-number {
+    color: #ffb020;
+    font-weight: 900;
+    font-size: 20px;
+    min-width: 28px;
+}
+
+.ranking-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ranking-content strong {
+    display: block;
+    font-size: 15px;
+}
+
+.ranking-content small {
+    font-size: 10px;
+}
+
+.ranking-track {
+    width: 100%;
+    height: 8px;
+    background: #363c46;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.ranking-bar {
+    height: 100%;
+    background: #ffb020;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.ranking-value {
+    color: #ffb020;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* ========================================
+   圓環圖
+======================================== */
+
+.category-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.category-donut {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    background: #363c46;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.donut-center {
+    width: 135px;
+    height: 135px;
+    background: #15191f;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center strong {
+    color: #ffb020;
+    font-size: 30px;
+}
+
+.donut-center small {
+    font-size: 12px;
+}
+
+.category-legend {
+    flex: 1;
+    min-width: 160px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.category-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.category-item strong {
+    margin-left: auto;
+    color: #f5f5f5;
+}
+
+/* ========================================
+   營運資料表格
+======================================== */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.analytics-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.analytics-table th {
+    text-align: left;
+    background: #20252d;
+    color: #ffb020;
+    padding: 12px;
+    font-weight: 700;
+}
+
+.analytics-table td {
+    padding: 12px;
+    border-bottom: 1px solid #303640;
+    color: #f5f5f5;
+}
+
+.analytics-table tr:hover td {
+    background: #20252d;
+}
+
+.analytics-table td small {
+    color: #aab0bb;
+    font-size: 11px;
+}
+
+/* 無資料提示 */
+
+.analytics-empty {
+    color: #aab0bb;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+/* ========================================
+   底部導航
+======================================== */
+
+nav {
+    overflow-x: auto;
+    justify-content: safe center;
+}
+
+nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   手機響應式設計
+======================================== */
+
+@media (max-width: 768px) {
+
+    .analytics-kpi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .analytics-kpi {
+        gap: 8px;
+    }
+
+    .kpi-card {
+        padding: 12px;
+    }
+
+    .kpi-card > strong {
+        font-size: 25px;
+    }
+
+    .kpi-label {
+        font-size: 11px;
+    }
+
+    .analytics-panel {
+        padding: 12px;
+    }
+
+    .analytics-heading h2 {
+        font-size: 20px;
+    }
+
+    .daily-chart {
+        gap: 6px;
+    }
+
+    .daily-track {
+        height: 110px;
+    }
+
+    .daily-column small {
+        font-size: 10px;
+    }
+
+    .ranking-row {
+        gap: 8px;
+    }
+
+    .ranking-content strong {
+        font-size: 13px;
+    }
+
+    .category-layout {
+        gap: 15px;
+    }
+
+    .category-donut {
+        width: 155px;
+        height: 155px;
+    }
+
+    .donut-center {
+        width: 110px;
+        height: 110px;
+    }
+
+    .donut-center strong {
+        font-size: 24px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+}

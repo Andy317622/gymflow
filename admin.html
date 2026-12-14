@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>GymFlow | 管理者營運中心</title>
+
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/analytics.css">
+
+</head>
+
+<body data-role="admin" hidden>
+
+    <!-- 頂部導航 -->
+
+    <header>
+
+        <div class="brand">
+            GYM<span>FLOW</span>
+        </div>
+
+        <div class="row">
+
+            <small id="current-user-name"></small>
+
+            <button onclick="logoutGymFlow()">
+                登出
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- 管理者首頁 -->
+
+        <section class="hero" id="home">
+
+            <small>GYMFLOW · ADMIN CONSOLE</small>
+
+            <h1>管理者營運中心</h1>
+
+            <p>
+                雲端器材管理 · 智慧預約 · 營運數據分析
+            </p>
+
+        </section>
+
+        <div id="message" role="status"></div>
+
+        <!-- 即時器材統計 -->
+
+        <div id="stats" class="stats"></div>
+
+        <!-- 營運數據分析 -->
+
+        <section class="panel" id="analytics">
+
+            <div class="analytics-heading">
+
+                <div class="analytics-logo">▥</div>
+
+                <div>
+
+                    <small>BUSINESS INTELLIGENCE</small>
+
+                    <h2>營運數據分析</h2>
+
+                </div>
+
+            </div>
+
+            <p class="muted">
+
+                即時掌握會員、器材與訓練使用狀況。
+
+            </p>
+
+            <p id="analytics-message"
+               class="muted">
+
+                正在讀取雲端營運資料...
+
+            </p>
+
+            <!-- KPI 營運指標 -->
+
+            <div id="analytics-kpi"
+                 class="analytics-kpi">
+            </div>
+
+            <!-- 每日訓練趨勢 -->
+
+            <div class="analytics-panel">
+
+                <h3>近七日訓練趨勢</h3>
+
+                <p class="muted">
+                    每日完成的器材訓練次數
+                </p>
+
+                <div id="daily-chart"
+                     class="daily-chart">
+                </div>
+
+            </div>
+
+            <!-- 熱門器材 -->
+
+            <div class="analytics-panel">
+
+                <h3>熱門器材排行榜</h3>
+
+                <p class="muted">
+                    依累計完成訓練次數排序
+                </p>
+
+                <div id="equipment-ranking"></div>
+
+            </div>
+
+            <!-- 訓練區域分布 -->
+
+            <div class="analytics-panel">
+
+                <h3>六大訓練區使用比例</h3>
+
+                <div class="category-layout">
+
+                    <div id="category-donut"
+                         class="category-donut">
+                    </div>
+
+                    <div id="category-legend"
+                         class="category-legend">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- 器材使用時間 -->
+
+            <div class="analytics-panel">
+
+                <h3>器材累計使用時間</h3>
+
+                <div class="table-wrapper">
+
+                    <table class="analytics-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>器材</th>
+                                <th>部位</th>
+                                <th>使用次數</th>
+                                <th>累計分鐘</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="equipment-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- 會員管理 -->
+
+            <div class="analytics-panel">
+
+                <h3>會員使用情況</h3>
+
+                <div class="table-wrapper">
+
+                    <table class="analytics-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>會員名稱</th>
+                                <th>電子郵件</th>
+                                <th>訓練次數</th>
+                                <th>累計分鐘</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="member-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 虛擬 IoT 管理 -->
+
+        <section class="panel" id="iot">
+
+            <h2>虛擬 IoT 管理</h2>
+
+            <button id="seed" class="primary">
+
+                初始化缺少的 24 台器材
+
+            </button>
+
+            <p class="muted">
+
+                不覆蓋現有資料。
+                維修或強制釋出會清除該器材排程。
+
+            </p>
+
+        </section>
+
+        <!-- 即時器材管理 -->
+
+        <section id="equipment" class="panel">
+
+            <h2>器材即時狀態</h2>
+
+            <div class="row">
+
+                <input id="search"
+                       placeholder="搜尋器材名稱或編號">
+
+                <select id="filter">
+
+                    <option value="all">所有狀態</option>
+
+                    <option value="available">空閒</option>
+
+                    <option value="busy">使用中</option>
+
+                    <option value="checking_in">等待到場</option>
+
+                    <option value="maintenance">維修中</option>
+
+                </select>
+
+            </div>
+
+            <div id="machines" class="grid"></div>
+
+        </section>
+
+        <!-- QR Code 管理 -->
+
+        <section class="panel" id="qr-panel">
+
+            <h2>器材 QR Code 管理</h2>
+
+            <select id="qr-select"></select>
+
+            <div id="qr" class="qr"></div>
+
+            <button id="download-qr">
+
+                下載 QR Code
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- 管理者底部導航 -->
+
+    <nav>
+
+        <a href="#home">首頁</a>
+
+        <a href="#analytics">數據分析</a>
+
+        <a href="#iot">IoT 管理</a>
+
+        <a href="#equipment">器材</a>
+
+        <a href="#qr-panel">QR Code</a>
+
+    </nav>
+
+    <!-- QR Code 套件 -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Firebase 驗證 -->
+
+    <script type="module"
+            src="js/auth-guard.js"></script>
+
+    <!-- 雲端器材與預約 -->
+
+    <script type="module"
+            src="js/cloud-portal.js"></script>
+
+    <!-- 營運數據分析 -->
+
+    <script type="module"
+            src="js/analytics.js"></script>
+
+</body>
+
+</html>

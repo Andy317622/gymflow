@@ -1,0 +1,257 @@
+
+/* ========================================
+   GymFlow 智慧訓練助理
+======================================== */
+
+.assistant-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.assistant-heading h2 {
+    margin: 0;
+}
+
+.assistant-heading small {
+    color: #ffb020;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.assistant-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 54px;
+    height: 54px;
+    background: #49321a;
+    color: #ffb020;
+    font-size: 34px;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+/* 訓練目標 */
+
+.assistant-label {
+    font-size: 15px;
+    margin: 20px 0 10px;
+}
+
+.training-targets {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.target-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 90px;
+    background: #15191f;
+    border: 1px solid #363c46;
+    border-radius: 10px;
+    color: #f5f5f5;
+    font-weight: 600;
+}
+
+.target-button span {
+    font-size: 26px;
+}
+
+.target-button.selected {
+    background: #49321a;
+    border-color: #ffb020;
+    color: #ffb020;
+    box-shadow:
+        inset 0 0 0 1px #ffb020;
+}
+
+/* 訓練設定 */
+
+#training-level,
+#training-duration {
+    width: 100%;
+}
+
+.assistant-generate {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+    font-size: 16px;
+}
+
+/* 推薦結果 */
+
+#assistant-result {
+    margin-top: 20px;
+}
+
+.plan-summary {
+    background: linear-gradient(
+        120deg,
+        #49321a,
+        #20252d
+    );
+    border: 1px solid #ffb020;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+}
+
+.plan-summary > small {
+    color: #ffb020;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.plan-summary h2 {
+    margin: 10px 0;
+}
+
+.plan-stat-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.plan-stat-grid > div {
+    background: #15191f;
+    border-radius: 8px;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.plan-stat-grid strong {
+    display: block;
+    color: #ffb020;
+    font-size: 23px;
+}
+
+.plan-stat-grid small {
+    font-size: 11px;
+}
+
+/* 智慧助理訊息 */
+
+.assistant-notice {
+    padding: 14px;
+    background: #30271c;
+    border-left: 3px solid #ffb020;
+    border-radius: 6px;
+    color: #e3cda8;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+/* 推薦器材卡片 */
+
+.recommendation-card {
+    background: #15191f;
+    border: 1px solid #363c46;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.recommendation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.recommendation-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #49321a;
+    color: #ffb020;
+    border-radius: 8px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.recommendation-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.recommendation-name h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.recommendation-info {
+    display: flex;
+    gap: 15px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #aab0bb;
+}
+
+/* 替代器材 */
+
+.substitution-panel {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #363c46;
+    border-radius: 12px;
+}
+
+.substitution-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #15191f;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.assistant-disclaimer {
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+/* 手機版 */
+
+@media (max-width: 520px) {
+
+    .training-targets {
+        gap: 6px;
+    }
+
+    .target-button {
+        min-height: 78px;
+        font-size: 13px;
+    }
+
+    .assistant-heading h2 {
+        font-size: 20px;
+    }
+
+    .recommendation-name h3 {
+        font-size: 15px;
+    }
+
+    .plan-stat-grid strong {
+        font-size: 18px;
+    }
+
+    nav a {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+}
