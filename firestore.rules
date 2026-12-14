@@ -1,14 +1,15 @@
-
 rules_version = '2';
 
 service cloud.firestore {
 
     match /databases/{database}/documents {
 
+        // ========================================
+        // 基本身分驗證
+        // ========================================
+
         function signedIn() {
-
             return request.auth != null;
-
         }
 
         function role(r) {
@@ -16,13 +17,10 @@ service cloud.firestore {
             return signedIn()
 
                 && get(
-
                     /databases/$(database)/documents/users/$(request.auth.uid)
-
                 ).data.role == r;
 
         }
-
 
         // ========================================
         // 會員資料管理
@@ -33,13 +31,9 @@ service cloud.firestore {
             allow read: if signedIn()
 
                 && (
-
                     request.auth.uid == uid
-
                     || role('admin')
-
                 );
-
 
             allow create: if signedIn()
 
@@ -66,7 +60,6 @@ service cloud.firestore {
                 && request.resource.data.createdAt
                     == request.time;
 
-
             allow update: if signedIn()
 
                 && request.auth.uid == uid
@@ -81,18 +74,15 @@ service cloud.firestore {
 
                 && request.resource.data.name.size() <= 40;
 
-
             allow delete: if false;
 
         }
-
 
         // ========================================
         // 器材及預約管理
         // ========================================
 
         match /equipment/{id} {
-
 
             // 驗證器材資料結構
 
@@ -101,25 +91,15 @@ service cloud.firestore {
                 let n = request.resource.data;
 
                 return n.keys().hasOnly([
-
                     'code',
-
                     'name',
-
                     'category',
-
                     'status',
-
                     'queue',
-
                     'active',
-
                     'called',
-
                     'calledAt',
-
                     'startedAt'
-
                 ])
 
                 && n.code == id
@@ -141,8 +121,9 @@ service cloud.firestore {
 
                 && (
 
-                    (
+                    // 空閒或維修中的器材
 
+                    (
                         n.status in [
                             'available',
                             'maintenance'
@@ -157,13 +138,13 @@ service cloud.firestore {
                         && n.startedAt == null
 
                         && n.queue.size() == 0
-
                     )
 
                     ||
 
-                    (
+                    // 使用中的器材
 
+                    (
                         n.status == 'busy'
 
                         && n.active is string
@@ -173,13 +154,13 @@ service cloud.firestore {
                         && n.calledAt == null
 
                         && n.startedAt is timestamp
-
                     )
 
                     ||
 
-                    (
+                    // 等待會員報到
 
+                    (
                         n.status == 'checking_in'
 
                         && n.active == null
@@ -189,15 +170,15 @@ service cloud.firestore {
                         && n.calledAt is timestamp
 
                         && n.startedAt == null
-
                     )
 
                 );
 
             }
 
-
+            // ========================================
             // 驗證 FIFO 遞補
+            // ========================================
 
             function next(o, n) {
 
@@ -207,8 +188,9 @@ service cloud.firestore {
 
                     && (
 
-                        (
+                        // 沒有人排隊，恢復空閒
 
+                        (
                             o.queue.size() == 0
 
                             && n.status == 'available'
@@ -218,13 +200,13 @@ service cloud.firestore {
                             && n.called == null
 
                             && n.calledAt == null
-
                         )
 
                         ||
 
-                        (
+                        // 通知下一位排隊會員
 
+                        (
                             o.queue.size() > 0
 
                             && n.status == 'checking_in'
@@ -236,15 +218,15 @@ service cloud.firestore {
                             ])
 
                             && n.calledAt == request.time
-
                         )
 
                     );
 
             }
 
-
+            // ========================================
             // 一般會員允許的操作
+            // ========================================
 
             function memberChange() {
 
@@ -256,24 +238,17 @@ service cloud.firestore {
 
                 let changed = n.diff(o).affectedKeys();
 
-
                 return !changed.hasAny([
-
                     'code',
-
                     'name',
-
                     'category'
-
                 ])
 
                 && (
 
-
                     // 空閒器材預約
 
                     (
-
                         o.status == 'available'
 
                         && n.status == 'checking_in'
@@ -283,16 +258,13 @@ service cloud.firestore {
                         && n.calledAt == request.time
 
                         && n.queue == []
-
                     )
-
-
-                    // 加入 FIFO 排程
 
                     ||
 
-                    (
+                    // 加入 FIFO 排程
 
+                    (
                         o.status in [
                             'busy',
                             'checking_in'
@@ -307,31 +279,25 @@ service cloud.firestore {
                         && changed.hasOnly(['queue'])
 
                         && n.queue == o.queue.concat([u])
-
                     )
-
-
-                    // 取消自己的預約
 
                     ||
 
-                    (
+                    // 取消自己的預約
 
+                    (
                         u in o.queue
 
                         && changed.hasOnly(['queue'])
 
                         && n.queue == o.queue.removeAll([u])
-
                     )
-
-
-                    // 預約者三分鐘內報到
 
                     ||
 
-                    (
+                    // 預約者三分鐘內報到
 
+                    (
                         o.status == 'checking_in'
 
                         && o.called == u
@@ -346,31 +312,25 @@ service cloud.firestore {
                         && n.startedAt == request.time
 
                         && n.queue == o.queue
-
                     )
-
-
-                    // 完成訓練
 
                     ||
 
-                    (
+                    // 完成訓練
 
+                    (
                         o.status == 'busy'
 
                         && o.active == u
 
                         && next(o, n)
-
                     )
-
-
-                    // 取消報到或逾時遞補
 
                     ||
 
-                    (
+                    // 取消報到或逾時遞補
 
+                    (
                         o.status == 'checking_in'
 
                         && (
@@ -380,23 +340,19 @@ service cloud.firestore {
                             ||
 
                             request.time >=
-
                                 o.calledAt +
                                 duration.value(3, 'm')
 
                         )
 
                         && next(o, n)
-
                     )
-
-
-                    // 空閒器材直接掃碼
 
                     ||
 
-                    (
+                    // 空閒器材直接掃碼
 
+                    (
                         o.status == 'available'
 
                         && n.status == 'busy'
@@ -406,15 +362,13 @@ service cloud.firestore {
                         && n.startedAt == request.time
 
                         && n.queue == []
-
                     )
 
                 );
 
             }
 
-
-            // 登入會員與管理者可讀取
+            // 登入會員與管理者可讀取器材
 
             allow read: if
 
@@ -422,15 +376,13 @@ service cloud.firestore {
 
                 || role('admin');
 
-
-            // 管理者可建立器材
+            // 只有管理者可以建立器材
 
             allow create: if
 
                 role('admin')
 
                 && valid();
-
 
             // 更新器材與排程
 
@@ -443,22 +395,139 @@ service cloud.firestore {
                     ||
 
                     (
-
                         role('member')
 
                         && memberChange()
-
                     )
 
                 );
 
+            // 禁止刪除器材
 
             allow delete: if false;
 
         }
 
+        // ========================================
+        // 個人訓練紀錄管理
+        // ========================================
 
+        match /workout_records/{recordId} {
+
+            // 驗證訓練紀錄及器材交易狀態
+
+            function validRecord() {
+
+                let n = request.resource.data;
+
+                let machinePath =
+                    /databases/$(database)/documents/equipment/$(n.equipmentCode);
+
+                let before = get(machinePath).data;
+
+                let after = getAfter(machinePath).data;
+
+                return n.keys().hasAll([
+                    'uid',
+                    'equipmentCode',
+                    'equipmentName',
+                    'category',
+                    'startedAt',
+                    'endedAt',
+                    'status'
+                ])
+
+                && n.keys().hasOnly([
+                    'uid',
+                    'equipmentCode',
+                    'equipmentName',
+                    'category',
+                    'startedAt',
+                    'endedAt',
+                    'status'
+                ])
+
+                // 只能建立自己的訓練紀錄
+
+                && n.uid == request.auth.uid
+
+                // 驗證資料格式
+
+                && n.equipmentCode is string
+
+                && n.equipmentName is string
+
+                && n.category is string
+
+                && n.startedAt is timestamp
+
+                && n.endedAt is timestamp
+
+                // 使用伺服器時間
+
+                && n.endedAt == request.time
+
+                && n.startedAt <= n.endedAt
+
+                && n.status == 'completed'
+
+                // 確認原本正在使用器材
+
+                && before.status == 'busy'
+
+                && before.active == request.auth.uid
+
+                && before.startedAt == n.startedAt
+
+                // 確認器材資料一致
+
+                && before.code == n.equipmentCode
+
+                && before.name == n.equipmentName
+
+                && before.category == n.category
+
+                // 確認器材已經釋出
+
+                && after.active == null
+
+                && after.startedAt == null
+
+                && after.status in [
+                    'available',
+                    'checking_in'
+                ];
+
+            }
+
+            // 管理者可以讀取全部訓練紀錄
+            // 會員只能讀取自己的訓練紀錄
+
+            allow read: if role('admin')
+
+                ||
+
+                (
+                    role('member')
+
+                    && resource.data.uid == request.auth.uid
+                );
+
+            // 會員完成訓練時建立紀錄
+
+            allow create: if role('member')
+
+                && validRecord();
+
+            // 禁止任意修改或刪除訓練紀錄
+
+            allow update, delete: if false;
+
+        }
+
+        // ========================================
         // 其他集合預設禁止存取
+        // ========================================
 
         match /{document=**} {
 
