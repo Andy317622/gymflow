@@ -1,0 +1,109 @@
+/* GymFlow 2.0 — camera and check-in UI */
+#gf-qr-scanner {
+    margin: 14px 0 12px;
+}
+#gf-qr-scanner h3 {
+    color: #f3f5f7;
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+#gf-qr-scanner p {
+    color: #b2bac6;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+.gf-scan-description { margin: 0 0 15px; }
+.gf-camera-preview {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #11151b;
+    border: 1px solid #424b57;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+.gf-camera-preview video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+#gf-camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #aab0bb;
+    font-size: 14px;
+    padding: 20px;
+    text-align: center;
+}
+.gf-camera-frame {
+    position: absolute;
+    width: 58%;
+    aspect-ratio: 1;
+    max-height: 78%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border: 2px solid #ffb020;
+    border-radius: 16px;
+    pointer-events: none;
+    box-shadow: 0 0 0 500px rgba(0,0,0,.13);
+}
+.gf-camera-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+}
+#gf-qr-scanner button {
+    min-height: 44px;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+}
+#gf-qr-scanner button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+#gf-qr-scanner button:focus-visible {
+    outline: 2px solid #ffb020;
+    outline-offset: 3px;
+}
+#gf-qr-scanner #gf-camera-status {
+    color: #c6cdd7;
+    background: #171c24;
+    border: 1px solid #383f4a;
+    border-radius: 10px;
+    padding: 12px;
+    max-width: 560px;
+}
+.gf-scan-review {
+    margin: 16px 0 0;
+    padding: 16px;
+    border: 1px solid #8a632e;
+    background: #29251f;
+    border-radius: 14px;
+    max-width: 560px;
+}
+.gf-scan-review > span { display: block; color: #ffca7a; font-size: 12px; margin-bottom: 6px; }
+.gf-scan-review > strong { display: block; overflow-wrap: anywhere; color: #f3f5f7; font-size: 19px; }
+.gf-scan-review .gf-camera-actions { margin-bottom: 0; }
+.gf-sim-heading {
+    margin-top: 26px;
+    border-top: 1px solid #3b424d;
+    padding-top: 20px;
+}
+#gf-qr-scanner [hidden] { display: none !important; }
+@media (max-width: 500px) {
+    .gf-camera-actions > button { flex: 1 1 130px; }
+    .gf-camera-preview { aspect-ratio: 1 / 1; }
+}
