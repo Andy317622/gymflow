@@ -1,0 +1,42 @@
+/* GymFlow 2.0 — admin reporting */
+.gf-admin-report .gf-report-controls {
+    background: #15191f;
+    border: 1px solid #363f4b;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+}
+.gf-period-options { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.gf-period-options label { display: flex; flex-direction: column; flex: 1 1 150px; min-width: 0; color: #b9c0ca; font-size: 13px; gap: 6px; }
+.gf-period-options input,.gf-period-options select { min-height: 44px; width: 100%; min-width: 0; background: #202630; color: #f2f4f7; border: 1px solid #404956; border-radius: 9px; padding: 9px; font-size: 14px; color-scheme: dark; }
+.gf-export-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.gf-export-options button { min-height: 44px; font-size: 13px; padding: 10px 16px; }
+.gf-export-options button:disabled { opacity: .45; cursor: not-allowed; }
+#gf-period-info { margin: 10px 0 0; color: #b9c0ca; font-size: 12px; }
+.gf-admin-report .analytics-kpi { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.gf-admin-report .kpi-card { min-width: 0; padding: 16px; background: #202630; border-color: #363f4b; border-radius: 14px; }
+.gf-admin-report .kpi-label { flex-wrap: wrap; gap: 6px; min-height: 35px; font-size: 12px; }
+.gf-admin-report .gf-kpi-kind { color: #ffbd4d; padding: 2px 6px; background: #3b3022; border-radius: 5px; font-size: 11px; }
+.gf-admin-report .kpi-card strong { overflow-wrap: anywhere; font-size: clamp(23px,2.8vw,34px); font-variant-numeric: tabular-nums; }
+.gf-admin-report .analytics-panel { border-radius: 14px; border-color: #363f4b; }
+.gf-daily-scroll { overflow-x: auto; padding-bottom: 8px; }
+.gf-admin-report .daily-chart { gap: 5px; }
+.gf-admin-report .daily-column { min-width: 0; }
+.gf-admin-report .daily-column small { font-size: 10px; white-space: nowrap; }
+.gf-admin-report .daily-track { width: 100%; max-width: 36px; }
+.gf-peak-label { color: #ffca77; margin: 12px 0; font-weight: 600; font-size: 13px; }
+.gf-hour-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+.gf-hour { display: grid; grid-template-columns: 47px minmax(0,1fr) 32px; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-size: 12px; color: #c2c8d0; }
+.gf-hour strong { text-align: right; font-size: 12px; color: #f2f4f7; }
+.gf-hour-track { height: 9px; border-radius: 8px; overflow: hidden; background: #343c48; }
+.gf-hour-track > div { height: 100%; background: #9e7745; border-radius: 8px; }
+.gf-hour-track > .gf-hour-peak { background: #ffb020; }
+.gf-admin-report .analytics-table td { overflow-wrap: anywhere; }
+@media(max-width:1000px) {
+    .gf-admin-report .analytics-kpi { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:580px) {
+    .gf-hour-chart { grid-template-columns: 1fr; }
+    .gf-admin-report .kpi-card { padding: 12px; }
+    .gf-export-options button { flex:1 1 130px; }
+}
