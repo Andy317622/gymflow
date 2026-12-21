@@ -18,6 +18,8 @@ const $ = id => document.getElementById(id);
 
 let records = [];
 let initialized = false;
+let detailUI = null;
+let recordsReady = false;
 
 // ========================================
 // 安全文字處理
@@ -449,7 +451,7 @@ function renderRecords() {
 
         .map(record => `
 
-            <article class="workout-card">
+            <article class="workout-card" data-gf-record-id="${escapeText(record.id)}">
 
                 <div class="workout-card-header">
 
@@ -536,6 +538,8 @@ function renderRecords() {
 
         </div>`;
 
+    detailUI?.renderDetails(records);
+
 }
 
 // ========================================
@@ -557,6 +561,16 @@ function startRecords() {
     const uid = window.currentGymUser.uid;
 
     createInterface();
+
+    // Optional details module: base workout logging remains functional
+    // even when the supplemental module or its permissions are unavailable.
+    import("./workout-details.js")
+        .then(module => {
+            module.startWorkoutDetails(uid);
+            detailUI = module;
+            if (recordsReady) renderRecords();
+        })
+        .catch(error => console.warn("[GymFlow] 詳細訓練紀錄模組未啟用", error));
 
     const recordQuery = query(
 
@@ -600,6 +614,7 @@ function startRecords() {
 
                 );
 
+            recordsReady = true;
             renderRecords();
 
             console.log(

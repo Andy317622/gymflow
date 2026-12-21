@@ -1,0 +1,96 @@
+/* GymFlow 2.0 — supplemental workout details */
+#gf-workout-details { margin: 20px 0 25px; }
+.gf-detail-summary, .gf-detail-editor {
+    background: #171c24;
+    border: 1px solid #36404d;
+    border-radius: 14px;
+    padding: 18px;
+}
+.gf-detail-summary-title h3 { margin: 0 0 6px; }
+.gf-detail-summary-title p, .gf-detail-note {
+    color: #aab0bb;
+    font-size: 13px;
+    margin: 0;
+}
+.gf-detail-kpis {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+    margin: 16px 0 12px;
+}
+.gf-detail-kpis > div {
+    background: #222933;
+    border: 1px solid #39424f;
+    border-radius: 10px;
+    padding: 13px;
+    min-width: 0;
+}
+.gf-detail-kpis small { display: block; color: #bfc5cf; font-size: 12px; }
+.gf-detail-kpis strong {
+    display: block;
+    color: #ffb020;
+    font-size: clamp(20px, 2.8vw, 28px);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+.gf-detail-editor { margin-top: 14px; border-color: #665233; }
+.gf-detail-editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.gf-detail-editor-heading small { color: #ffbd4d; }
+.gf-detail-editor-heading h3 { margin: 4px 0 0; overflow-wrap: anywhere; }
+#gf-detail-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+#gf-detail-fields p { color: #aab0bb; font-size: 13px; }
+.gf-set-row {
+    display: grid;
+    grid-template-columns: 62px minmax(0,1fr) minmax(0,1fr) 54px;
+    gap: 8px;
+    align-items: end;
+    padding: 10px 0;
+    border-bottom: 1px solid #323a46;
+}
+.gf-set-number { color: #e7e9ed; align-self: center; font-size: 13px; }
+.gf-detail-editor label { min-width: 0; display: block; color: #cbd0d8; font-size: 13px; }
+.gf-detail-editor input {
+    width: 100%;
+    min-width: 0;
+    margin-top: 5px;
+    background: #11151a;
+    border: 1px solid #505a68;
+    border-radius: 8px;
+    padding: 9px;
+    min-height: 46px;
+    font-size: 16px;
+    color: #f5f6f8;
+}
+.gf-detail-editor button { min-height: 44px; padding: 8px 10px; border-radius: 9px; font-size: 13px; }
+#gf-add-set { margin: 12px 0; }
+#gf-detail-save { width: 100%; margin-top: 13px; }
+#gf-detail-form-message { color: #ffca7a; font-size: 13px; margin: 10px 0 0; }
+.gf-live-volume { margin: 8px 0 0; }
+.gf-live-volume strong { color: #ffb020; }
+.gf-detail-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #39424d;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+.gf-detail-card p { color: #bcc3ce; font-size: 13px; margin: 0; }
+.gf-detail-card button { min-height: 42px; border-radius: 9px; color: #ffbd4d; font-size: 13px; }
+#gf-workout-details [hidden] { display: none !important; }
+.gf-detail-editor button:focus-visible, .gf-detail-card button:focus-visible { outline: 2px solid #ffb020; outline-offset: 3px; }
+@media (max-width: 550px) {
+    .gf-detail-kpis { grid-template-columns: 1fr; }
+    .gf-detail-kpis > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .gf-set-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .gf-set-number { grid-column: 1 / -1; }
+    .gf-set-row button { grid-column: 2; justify-self: end; }
+}
