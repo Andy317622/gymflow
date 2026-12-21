@@ -525,9 +525,95 @@ service cloud.firestore {
 
         }
 
+        // Stage 6: self-reported details, separate from immutable records.
+        match /workout_details/{recordId} {
+
+            function validSet(s) {
+                return s is map
+                    && s.keys().hasAll(['weightKg', 'reps'])
+                    && s.keys().hasOnly(['weightKg', 'reps'])
+                    && s.weightKg is number
+                    && s.weightKg >= 0 && s.weightKg <= 1000
+                    && s.reps is int && s.reps >= 1 && s.reps <= 1000;
+            }
+
+            function validStrengthSets(sets) {
+                return sets is list && sets.size() >= 1 && sets.size() <= 10
+                    && validSet(sets[0])
+                && (sets.size() <= 1 || validSet(sets[1]))
+                && (sets.size() <= 2 || validSet(sets[2]))
+                && (sets.size() <= 3 || validSet(sets[3]))
+                && (sets.size() <= 4 || validSet(sets[4]))
+                && (sets.size() <= 5 || validSet(sets[5]))
+                && (sets.size() <= 6 || validSet(sets[6]))
+                && (sets.size() <= 7 || validSet(sets[7]))
+                && (sets.size() <= 8 || validSet(sets[8]))
+                && (sets.size() <= 9 || validSet(sets[9]));
+            }
+
+            function validDetail() {
+                let n = request.resource.data;
+                let original = get(/databases/$(database)/documents/workout_records/$(recordId)).data;
+
+                return n.keys().hasAll(['uid', 'kind', 'sets', 'distanceKm', 'updatedAt'])
+                    && n.keys().hasOnly(['uid', 'kind', 'sets', 'distanceKm', 'updatedAt'])
+                    && n.uid == request.auth.uid
+                    && original.uid == request.auth.uid
+                    && original.status == 'completed'
+                    && n.updatedAt == request.time
+                    && (
+                        (
+                            original.category != '有氧'
+                            && n.kind == 'strength'
+                            && n.distanceKm == null
+                            && validStrengthSets(n.sets)
+                        ) || (
+                            original.category == '有氧'
+                            && n.kind == 'cardio'
+                            && n.sets is list && n.sets.size() == 0
+                            && (
+                                n.distanceKm == null
+                                || (n.distanceKm is number && n.distanceKm >= 0 && n.distanceKm <= 1000)
+                            )
+                        )
+                    );
+            }
+
+            allow read: if role('member') && resource.data.uid == request.auth.uid;
+
+            allow create: if role('member') && validDetail();
+
+            allow update: if role('member')
+                && resource.data.uid == request.auth.uid && validDetail();
+
+            allow delete: if false;
+        }
+
         // ========================================
         // 其他集合預設禁止存取
         // ========================================
+
+        // Stages 10–11: member-owned daily workout plans.
+        match /users/{uid}/workout_plans/{day} {
+            function ownPlan() {
+                return role('member') && request.auth.uid == uid;
+            }
+            function validPlan() {
+                let n = request.resource.data;
+                return day.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+                    && n.keys().hasAll(['categories', 'minutes', 'updatedAt'])
+                    && n.keys().hasOnly(['categories', 'minutes', 'updatedAt'])
+                    && n.categories is list
+                    && n.categories.size() >= 1 && n.categories.size() <= 6
+                    && n.categories.toSet().size() == n.categories.size()
+                    && n.categories.hasOnly(['胸部', '背部', '腿部', '肩部', '自由重量', '有氧'])
+                    && n.minutes is int && n.minutes >= 0 && n.minutes <= 600
+                    && n.updatedAt == request.time;
+            }
+            allow read: if ownPlan();
+            allow create, update: if ownPlan() && validPlan();
+            allow delete: if ownPlan();
+        }
 
         match /{document=**} {
 

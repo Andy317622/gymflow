@@ -15,6 +15,7 @@ let uid = null;
 let recordsById = new Map();
 let details = new Map();
 let ready = false;
+let syncState = "正在讀取詳細紀錄…";
 let currentRecord = null;
 let saving = false;
 let draftSets = [];
@@ -33,6 +34,7 @@ export function validateSets(sets) {
 const formatNumber = number => number.toLocaleString("zh-TW", {maximumFractionDigits: 2});
 
 function status(text) {
+    syncState = text;
     const element = $("gf-detail-status");
     if (element) element.textContent = text;
 }
@@ -51,7 +53,7 @@ function buildUI() {
     root.innerHTML = `
         <div class="gf-detail-summary">
             <div class="gf-detail-summary-title">
-                <h3>詳細訓練成果</h3>
+                <h3>所選週次 · 詳細訓練成果</h3>
                 <p id="gf-detail-status" role="status">正在讀取詳細紀錄…</p>
             </div>
             <div class="gf-detail-kpis">
@@ -59,7 +61,7 @@ function buildUI() {
                 <div><small>已記錄訓練量（kg）</small><strong id="gf-detail-total-volume">—</strong></div>
                 <div><small>已記錄有氧距離（km）</small><strong id="gf-detail-total-distance">—</strong></div>
             </div>
-            <p class="gf-detail-note">訓練量為外加重量 × 次數的加總；未填寫的紀錄不計入。不同器材的重量不直接比較。</p>
+            <p class="gf-detail-note">訓練量為外加重量 × 次數的加總；統計涵蓋所選週次，未填寫的紀錄不計入。不同器材的重量不直接比較。</p>
         </div>
         <form id="gf-detail-editor" class="gf-detail-editor" hidden>
             <div class="gf-detail-editor-heading">
@@ -285,10 +287,26 @@ function updateCards() {
     });
 }
 
+export function requestWeekChange(promptUser = true) {
+    if (saving) return false;
+    if (currentRecord) {
+        if (!promptUser || !window.confirm("切換週次將關閉未儲存的詳細紀錄，確定繼續？")) return false;
+        closeEditor();
+    }
+    return true;
+}
+
 export function renderDetails(records) {
     recordsById = new Map(records.map(record => [record.id, record]));
     updateSummary();
     updateCards();
+}
+
+export function getDetailSnapshot() {
+    return {details: new Map(details), ready, state: syncState};
+}
+function notifyDetails() {
+    window.dispatchEvent(new Event("gymflow-details-updated"));
 }
 
 export function startWorkoutDetails(memberUid) {
@@ -303,6 +321,7 @@ export function startWorkoutDetails(memberUid) {
             status(snapshot.metadata.fromCache ? "目前顯示快取資料，可能尚未同步。" : "個人詳細紀錄已載入");
             updateSummary();
             updateCards();
+            notifyDetails();
         },
         error => {
             ready = false;
@@ -313,6 +332,7 @@ export function startWorkoutDetails(memberUid) {
             closeEditor();
             updateSummary();
             updateCards();
+            notifyDetails();
         }
     );
 }

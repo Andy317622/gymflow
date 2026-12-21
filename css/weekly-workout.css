@@ -1,0 +1,47 @@
+/* Scoped to the weekly member journal; preserves the original portal. */
+#records .gf-week-head,.gf-week-subhead,.gf-week-toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+#records .gf-week-head h2,#records .gf-week-subhead h3{margin:0}
+#records .gf-week-head p{margin:6px 0;color:#b4bdc9;font-size:13px}
+#records a{color:#ffb020}
+#records .gf-week-head a{font-size:13px;text-decoration:none}
+#records .gf-week-period{
+    display:grid;grid-template-columns:44px minmax(0,1fr) 44px;
+    gap:10px;align-items:center;text-align:center;padding:16px 10px;margin-top:16px;
+    background:#171c24;border:1px solid #39424f;border-radius:14px;
+}
+#records .gf-week-period strong{display:block;font-size:clamp(14px,3vw,22px);font-variant-numeric:tabular-nums}
+#records .gf-week-period small{display:block;font-size:12px;color:#aab4c2;margin-top:4px}
+#records .gf-week-period button{font-size:26px;padding:0;height:44px}
+#records button:disabled{opacity:.45;cursor:not-allowed}
+#records .gf-week-toolbar{margin:10px 0;color:#aab4c2;font-size:12px}
+#records .gf-week-toolbar button,#records .gf-week-subhead button{min-height:40px;padding:6px 10px;font-size:13px}
+#records .gf-week-calendar{background:#171c24;border:1px solid #39424f;border-radius:14px;padding:14px}
+#records .gf-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 8px}
+#records .gf-week-days button{
+    background:#202733;border:1px solid #38414d;border-radius:9px;padding:8px 2px;min-width:0;
+    display:flex;flex-direction:column;align-items:center;gap:6px;color:#e9edf3;font-size:12px;
+}
+#records .gf-week-days button strong{font-size:clamp(10px,2.6vw,14px);font-variant-numeric:tabular-nums}
+#records .gf-week-days button small{font-size:10px;color:#b4bdc9}
+#records .gf-week-days button.is-today{border-color:#ffb020}
+#records .gf-week-days button[aria-pressed="true"]{border-color:#ffb020;background:#493719}
+#records .gf-week-days button:focus-visible,#records .gf-week-period button:focus-visible{outline:2px solid #ffb020;outline-offset:2px}
+#records .gf-day-plot{display:flex;align-items:flex-end;justify-content:center;width:100%;height:54px}
+#records .gf-day-plot i{display:block;max-width:26px;width:58%;background:#ffb020;border-radius:4px 4px 0 0}
+#records #gf-week-compare{font-size:12px;margin:10px 0 0}
+#records .gf-week-category-title{margin-top:22px}
+#records .gf-workout-day{font-size:14px;color:#b4bdc9;margin:18px 0 8px}
+#records .workout-name h3{overflow-wrap:anywhere}
+#records .workout-duration{flex-shrink:0}
+#records .record-list-heading{flex-wrap:wrap}
+@media(max-width:420px){
+    #records .gf-week-calendar{padding:10px 6px}
+    #records .gf-week-days{gap:3px}
+    #records .gf-week-days button{padding:6px 1px;font-size:10px}
+    #records .gf-week-period{gap:4px}
+    #records .gf-week-period strong{font-size:13px}
+    #records .gf-day-plot{height:44px}
+    #records .workout-duration{font-size:12px}
+}
