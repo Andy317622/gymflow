@@ -1,0 +1,215 @@
+/* GymFlow 2.0 — Member equipment center and virtual map */
+body[data-role="member"] .gf-equipment-page .gf-equipment-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+}
+.gf-equipment-heading p {
+    margin: 0;
+    color: #aab0bb;
+    font-size: 14px;
+}
+.gf-view-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid #54452f;
+    background: rgba(255,176,32,.07);
+    border-radius: 9px;
+    color: #ffbd4d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.gf-view-link:hover { border-color: #ffb020; }
+.gf-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.gf-categories .gf-category {
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #39414e;
+    background: #20252e;
+    color: #c5cbd5;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.gf-categories .gf-category:hover { border-color: #ffb020; }
+.gf-categories .gf-category[aria-pressed="true"] {
+    background: #ffb020;
+    color: #18140d;
+    border-color: #ffb020;
+}
+.gf-equipment-page #search {
+    flex: 1 1 220px;
+    min-width: 0;
+    width: auto;
+    min-height: 46px;
+    font-size: 16px;
+}
+.gf-equipment-page #filter {
+    flex: 0 1 160px;
+    min-width: 0;
+    width: auto;
+    min-height: 46px;
+    font-size: 14px;
+}
+.gf-results {
+    margin: 16px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.gf-results p { margin: 0; color: #b7bec9; font-size: 13px; }
+.gf-results button {
+    border: 0;
+    background: transparent;
+    color: #ffbd4d;
+    font-size: 13px;
+    min-height: 40px;
+    cursor: pointer;
+}
+.gf-equipment-page #machines {
+    grid-template-columns: repeat(auto-fit,minmax(min(255px,100%),1fr));
+    gap: 14px;
+    margin-top: 4px;
+}
+.gf-equipment-page #machines article.machine {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    margin: 0;
+    background: #202630;
+    border: 1px solid #343d49;
+    border-left: 3px solid #5b6370;
+    border-radius: 15px;
+    box-shadow: none;
+}
+.gf-equipment-page #machines article.machine[data-gf-state="available"] { border-left-color: #4ade80; }
+.gf-equipment-page #machines article.machine[data-gf-state="busy"] { border-left-color: #f87171; }
+.gf-equipment-page #machines article.machine[data-gf-state="checking_in"] { border-left-color: #ffb020; }
+.gf-equipment-page #machines article.machine[data-gf-state="maintenance"] { border-left-color: #aab0bb; }
+.gf-equipment-page #machines article.machine:hover { transform: none; }
+.gf-equipment-page #machines article.machine > small:first-child {
+    color: #aab0bb;
+    font-size: 12px;
+    letter-spacing: .03em;
+}
+.gf-equipment-page #machines article.machine h3 {
+    color: #f6f7f9;
+    font-size: 21px;
+    line-height: 1.35;
+    margin: 9px 0 12px;
+    overflow-wrap: anywhere;
+}
+.gf-equipment-page #machines article.machine > .status {
+    align-self: flex-start;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+.gf-equipment-page #machines article.machine > p:not(.status) { font-size: 14px; color: #c5cbd5; }
+.gf-equipment-page #machines article.machine > .row { margin-top: auto; padding-top: 14px; }
+.gf-equipment-page #machines article.machine > .row button {
+    flex: 1 1 100px;
+    min-height: 44px;
+    font-size: 13px;
+}
+.gf-equipment-page #machines article.machine[hidden],
+.gf-equipment-page .gf-list-empty[hidden] { display: none !important; }
+.gf-list-empty {
+    background: #171c23;
+    border: 1px dashed #404956;
+    color: #c5cbd5;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 10px 0;
+}
+/* The virtual map preserves the six existing zones and click actions. */
+.gf-map-page .gf-map-to-list { margin: 0 0 14px; }
+.gf-map-page .map-building {
+    background: #11151b;
+    border: 1px solid #37404c;
+    border-radius: 16px;
+    padding: 14px;
+}
+.gf-map-page .map-zone-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+.gf-map-page .map-zone {
+    background: #202630;
+    border: 1px solid #3c4551;
+    border-radius: 13px;
+    padding: 14px;
+}
+.gf-map-page .map-zone-header {
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+.gf-map-page .map-zone-header h3 { font-size: 15px; }
+.gf-map-page .zone-number { background: #34302a; color: #ffc25c; }
+.gf-map-page .gf-zone-link {
+    margin-left: auto;
+    min-height: 40px;
+    padding: 6px 8px;
+    border: 1px solid #4c4334;
+    border-radius: 8px;
+    background: transparent;
+    color: #ffbd4d;
+    font-size: 12px;
+    cursor: pointer;
+}
+.gf-map-page .map-machine {
+    min-height: 112px;
+    padding: 10px 6px;
+    border: 1px solid #38404a;
+    border-top: 3px solid currentColor;
+    border-radius: 10px;
+    background: #161b22;
+    box-shadow: none;
+}
+.gf-map-page .map-machine strong { font-size: 13px; line-height: 1.35; }
+.gf-map-page .map-machine small { font-size: 11px; }
+.gf-map-page .map-machine-status { font-size: 11px; }
+.gf-map-page .map-machine.selected {
+    background: #34291b;
+    outline: 2px solid #ffb020;
+    outline-offset: -2px;
+}
+.gf-map-page .map-machine:hover { transform: none; }
+.gf-map-page .map-detail { border-radius: 14px; background: #171c23; }
+.gf-map-page .map-detail[hidden] { display: none !important; }
+.gf-equipment-page button:focus-visible,
+.gf-map-page button:focus-visible,
+.gf-map-page a:focus-visible,
+.gf-equipment-page a:focus-visible {
+    outline: 2px solid #ffb020;
+    outline-offset: 3px;
+}
+@media (max-width: 650px) {
+    .gf-equipment-page #machines { grid-template-columns: minmax(0,1fr); }
+    .gf-equipment-page #search, .gf-equipment-page #filter { flex: 1 1 100%; }
+    .gf-categories { flex-wrap: nowrap; overflow-x: auto; padding: 3px 0 8px; }
+    .gf-categories .gf-category { flex: 0 0 auto; white-space: nowrap; }
+    /* One zone per row to maintain legible names and touch targets. */
+    .gf-map-page .map-zone-grid { grid-template-columns: minmax(0,1fr); }
+    .gf-map-page .map-building { padding: 9px; }
+    .gf-map-page .map-zone { padding: 12px; }
+    .gf-map-page .map-machine { min-height: 108px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gf-map-page *, .gf-equipment-page * { transition: none !important; }
+}
