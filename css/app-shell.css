@@ -1,0 +1,217 @@
+
+/* ========================================
+   GymFlow 2.0 - Application Shell
+======================================== */
+
+:root {
+    --gf-accent: #ffb020;
+    --gf-bg: #101318;
+    --gf-surface: #191e26;
+    --gf-border: #2c333e;
+    --gf-text: #f5f6f8;
+    --gf-muted: #aab0bb;
+    --gf-sidebar-width: 230px;
+}
+
+body.app-shell {
+    background: var(--gf-bg);
+    color: var(--gf-text);
+}
+
+body.app-shell [hidden] {
+    display: none !important;
+}
+
+/* 頂部導覽列 */
+
+body.app-shell header {
+    position: sticky;
+    top: 0;
+    min-height: 72px;
+    padding: 14px 24px;
+    background: #15191f;
+    border-bottom: 1px solid var(--gf-border);
+    z-index: 30;
+}
+
+body.app-shell header .brand {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+body.app-shell .brand span {
+    color: var(--gf-accent);
+}
+
+/* 主要內容 */
+
+body.app-shell main {
+    width: 100%;
+    min-width: 0;
+    max-width: 1440px;
+    padding: 28px;
+    margin: auto;
+}
+
+body.app-shell .panel {
+    border: 1px solid var(--gf-border);
+    background: var(--gf-surface);
+    border-radius: 18px;
+}
+
+body.app-shell .hero {
+    border-radius: 22px;
+    padding: 30px;
+}
+
+body.app-shell .panel h2 {
+    margin-bottom: 16px;
+    font-size: 23px;
+}
+
+body.app-shell .machine,
+body.app-shell .stat {
+    border-radius: 14px;
+}
+
+/* 導覽按鈕 */
+
+body.app-shell nav a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--gf-muted);
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition:
+        background 0.18s ease,
+        color 0.18s ease;
+}
+
+body.app-shell nav a:hover {
+    color: var(--gf-accent);
+    background: #242a33;
+}
+
+body.app-shell nav a[aria-current="page"] {
+    background: rgba(255, 176, 32, 0.12);
+    color: var(--gf-accent);
+    border-color: rgba(255, 176, 32, 0.25);
+}
+
+body.app-shell a:focus-visible,
+body.app-shell button:focus-visible {
+    outline: 2px solid var(--gf-accent);
+    outline-offset: 3px;
+}
+
+/* 電腦版側邊導覽 */
+
+@media (min-width: 901px) {
+
+    body.app-shell {
+        padding-left: var(--gf-sidebar-width);
+    }
+
+    body.app-shell nav {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--gf-sidebar-width);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 8px;
+        padding: 24px 14px;
+        background: #15191f;
+        border-top: 0;
+        border-right: 1px solid var(--gf-border);
+        overflow-y: auto;
+        z-index: 40;
+    }
+
+    body.app-shell nav::before {
+        content: "GYMFLOW";
+        display: block;
+        margin: 0 12px 24px;
+        font-size: 25px;
+        font-weight: 900;
+        color: var(--gf-accent);
+    }
+
+    body.app-shell nav a {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    body.app-shell main {
+        padding: 28px 32px;
+    }
+}
+
+/* 手機與平板 */
+
+@media (max-width: 900px) {
+
+    body.app-shell header {
+        min-height: 64px;
+        padding: 12px 16px;
+    }
+
+    body.app-shell main {
+        padding: 16px 14px
+            calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.app-shell nav {
+        position: fixed;
+        inset: auto 0 0;
+        display: flex;
+        justify-content: center;
+        gap: 3px;
+        padding: 8px 5px;
+        padding-bottom:
+            calc(8px + env(safe-area-inset-bottom, 0px));
+        background: #15191f;
+        border-top: 1px solid var(--gf-border);
+        overflow-x: auto;
+        z-index: 40;
+    }
+
+    body.app-shell nav a {
+        flex: 1 1 0;
+        justify-content: center;
+        min-width: 0;
+        padding: 12px 3px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    body.app-shell .hero {
+        padding: 22px;
+    }
+}
+
+/* 小型手機 */
+
+@media (max-width: 360px) {
+
+    body.app-shell nav a {
+        font-size: 11px;
+        padding: 12px 2px;
+    }
+}
+
+/* 無障礙動畫設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.app-shell *,
+    body.app-shell *::before,
+    body.app-shell *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
